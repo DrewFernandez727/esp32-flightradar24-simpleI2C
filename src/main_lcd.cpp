@@ -13,7 +13,6 @@
 #include <time.h>
 #include <math.h>
 
-#include <ESPmDNS.h>
 #include <IotWebConf.h>
 #include <IotWebConfTParameter.h>
 
@@ -248,8 +247,10 @@ void display_flight_lcd(std::list<flight_info>::const_iterator flight_it)
         char idx_str[7];
         snprintf(idx_str, sizeof(idx_str), "%d/%d", index, total);
 
-        // Pack into 16 chars: alt (left) | airline (centre) | index (right)
-        snprintf(row1, sizeof(row1), "%-7.7s %-3.3s %4.4s", alt_str, airline_code, idx_str);
+        // Pack into 16 chars: alt (7, left) | space | airline (3) | idx (5, right)
+        //   "35000ft BAW  1/5"   (7+1+3+5 = 16)
+        //   "35000ft BAW10/15"   (index can widen to 5 without truncation)
+        snprintf(row1, sizeof(row1), "%-7.7s %-3.3s%5.5s", alt_str, airline_code, idx_str);
     }
 
     lcd_print(row0, row1);
@@ -317,7 +318,7 @@ void display_flights()
             return;
         }
 
-        log_i("Number of flights: %d", flights.size());
+        log_i("Number of flights: %u", (unsigned)flights.size());
 
         if (flights.empty())
         {

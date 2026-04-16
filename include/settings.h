@@ -5,7 +5,11 @@
 
 #define WIFI_SSID "FlightRadar"
 #define WIFI_PASSWORD nullptr
+// CONFIG_VERSION may be overridden per build environment via -D so IotWebConf
+// invalidates stale NVS when the param schema changes between builds.
+#ifndef CONFIG_VERSION
 #define CONFIG_VERSION "1.5"
+#endif
 
 // One degree is 110.567 km (69.091 miles)
 

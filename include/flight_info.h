@@ -3,10 +3,12 @@
 #include <Arduino.h>
 #include <list>
 
-// Database of airplanes from https://openflights.org/data.html
-#include <aircraft.h>
+// Database lookups — all three DB headers (aircraft/airline/airport) are
+// excluded from the I2C LCD build. airline.h and airport.h carry LVGL image
+// types and can't compile without LVGL; aircraft.h is dropped too because the
+// LCD build also skips aircrafts.cpp to save ~1 MB of flash.
 #ifndef LCD_BUILD
-// airline.h and airport.h use lv_img_dsc_t (LVGL) — excluded from the I2C LCD build
+#include <aircraft.h>
 #include <airline.h>
 #include <airport.h>
 #endif
@@ -46,8 +48,8 @@ struct flight_info
     bool squawk_radio_failure() const { return squawk == "7600"; }
     bool squawk_emergency() const { return squawk == "7700"; }
 
-    const aircraft_t *aircraft_type() const { return aircraft_code.isEmpty() ? nullptr : lookup_aircraft(aircraft_code.c_str()); }
 #ifndef LCD_BUILD
+    const aircraft_t *aircraft_type() const { return aircraft_code.isEmpty() ? nullptr : lookup_aircraft(aircraft_code.c_str()); }
     const airline_t *airline() const { return icao_airline.isEmpty() ? nullptr : lookup_airline(icao_airline.c_str()); }
     const airport_t *origin_airport() const { return iata_origin_airport.isEmpty() ? nullptr : lookup_airport(iata_origin_airport.c_str()); }
     const airport_t *destination_airport() const { return iata_destination_airport.isEmpty() ? nullptr : lookup_airport(iata_destination_airport.c_str()); }
