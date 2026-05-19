@@ -5,7 +5,11 @@
 
 #define WIFI_SSID "FlightRadar"
 #define WIFI_PASSWORD nullptr
+// CONFIG_VERSION may be overridden per build environment via -D so IotWebConf
+// invalidates stale NVS when the param schema changes between builds.
+#ifndef CONFIG_VERSION
 #define CONFIG_VERSION "1.5"
+#endif
 
 // One degree is 110.567 km (69.091 miles)
 
@@ -86,6 +90,20 @@
 // By default take a 5mile range
 //#define DEFAULT_RANGE_LATITUDE 0.05
 //#define DEFAULT_RANGE_LONGITUDE 0.05
+
+// --- LCD I2C + Servo build settings ---
+// I2C LCD (16x2 with PCF8574 backpack)
+#define LCD_I2C_ADDRESS 0x27
+#define GPIO_LCD_SDA    21
+#define GPIO_LCD_SCL    22
+
+// Servo GPIO pin (standard 180° servo, e.g. SG90)
+#define GPIO_SERVO 13
+
+// Home heading: compass direction the servo's physical "centre" (90°) faces.
+// 0 = North, 90 = East, 180 = South, 270 = West.
+// Configurable at runtime via the web UI.
+#define DEFAULT_HOME_HEADING 0
 
 // Refresh screen every 10 seconds
 constexpr auto flight_milliseconds = 10 * 1000ul;
